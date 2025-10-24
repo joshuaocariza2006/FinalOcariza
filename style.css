@@ -1,0 +1,136 @@
+/* Joshua Code — Minimal white responsive theme */
+:root{
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --accent: #111827; /* black/gray accent */
+  --accent-2: #374151;
+  --border: #e6e6e9;
+  --radius: 12px;
+  --maxw: 1000px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--accent);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+
+.container{max-width:var(--maxw); margin:0 auto; padding:20px}
+
+/* top nav */
+.top{
+  border-bottom:1px solid var(--border);
+  background:transparent;
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(6px);
+}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-weight:700; font-size:16px}
+.right{display:flex;gap:14px;align-items:center}
+.greet{color:var(--muted);font-size:14px}
+.link{color:var(--accent); text-decoration:none; font-size:14px}
+
+/* hero */
+.hero{padding:28px 0}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:600}
+.hero p{margin:0;color:var(--muted)}
+
+/* grid - responsive */
+.grid{display:grid; gap:16px; grid-template-columns: repeat(2, 1fr); margin-top:18px}
+
+/* for larger screens use more columns */
+@media (min-width:860px) {
+  .grid{grid-template-columns: repeat(3, 1fr);}
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:var(--radius);
+  transition: transform .16s ease, box-shadow .16s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{transform:translateY(-6px); box-shadow: 0 12px 30px rgba(17,17,17,0.06)}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+/* card as button */
+.btn-card{display:block; text-decoration:none; color:inherit}
+.card-inner{display:flex;flex-direction:column; gap:12px}
+.open-btn{
+  margin-top:auto;
+  align-self:flex-start;
+  background:linear-gradient(90deg,var(--accent), var(--accent-2));
+  border:none;
+  color:white;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(17,24,39,0.08);
+}
+
+/* code blocks responsive */
+pre{background:#0f1720; color:#e6eef9; padding:12px; border-radius:8px; overflow:auto; max-width:100%}
+code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace; font-size:13px}
+
+/* floating home button (black icon for white background) */
+.home-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  text-decoration: none;
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 18px rgba(17,24,39,0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index:999;
+}
+.home-btn:hover{transform:scale(1.05); box-shadow: 0 10px 30px rgba(17,24,39,0.12)}
+
+/* auth */
+.auth-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{width:100%;max-width:420px;padding:28px;border-radius:12px;border:1px solid var(--border); background:linear-gradient(180deg, #ffffff, #fbfbfb)}
+.brand{font-weight:700;font-size:20px;margin:0}
+.muted{color:var(--muted)}
+.field{display:block;margin-top:12px;font-size:14px}
+input{width:100%;padding:10px 12px;margin-top:8px;border-radius:8px;border:1px solid var(--border);outline:none;font-size:15px}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+.msg{color:#b91c1c;margin-top:12px;font-size:14px}
+
+/* footer */
+.footer{margin:28px 0 60px; text-align:center;color:var(--muted);font-size:13px}
+
+/* responsive tweaks for mobile - keep two cards per row */
+@media (max-width:480px){
+  .grid{grid-template-columns: repeat(2, 1fr); gap:12px}
+  .home-btn{top:12px; left:12px; width:40px; height:40px; font-size:16px}
+  .hero h1{font-size:20px}
+}
+
+/* ensure code blocks scroll horizontally on small screens */
+@media (max-width:420px){
+  pre{font-size:12px}
+}
